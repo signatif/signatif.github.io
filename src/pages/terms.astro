@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<Layout
+  title="Terms — Signatif"
+  description="Terms of this website: site prose under CC BY 4.0, the standard under the terms stated in its own repository, no warranty, and what a listing or a conformance claim does and does not mean."
+>
+  <PageHeader
+    eyebrow="Terms"
+    title="What you may do with this site, and what it promises"
+    lede="The prose on this website is published under CC BY 4.0. The standard itself is a separate work with its own terms, stated in its own repository. The site is offered as information, without warranty."
+  />
+
+  <section class="mx-auto max-w-6xl px-6 py-14">
+    <div class="max-w-3xl space-y-12">
+      <div class="space-y-5 leading-relaxed text-ink-2">
+        <p>
+          This is the project website for Signatif, a standard developed in
+          CalConnect, The Calendaring and Scheduling Consortium. These terms
+          cover the website — its pages, prose, code illustrations and
+          graphics. They are not terms for the standard, and they are not an
+          offer of goods or services.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="expanded text-2xl font-semibold tracking-tight text-ink">Site content: CC BY 4.0</h2>
+        <p class="leading-relaxed text-ink-2">
+          The content of this website — the explanatory prose, the
+          illustrations, and the graphics drawn by its pages — is licensed
+          under a <a href="https://creativecommons.org/licenses/by/4.0/" class="text-azure-700 transition-colors hover:text-ink">Creative Commons Attribution 4.0 International Licence</a>. You may share and adapt it for any purpose, including commercially, provided you attribute it: name the site and link to it, say what you changed, and do not imply that CalConnect endorses your use.
+        </p>
+        <p class="leading-relaxed text-ink-2">
+          The licence covers the site's content only. It does not grant any
+          right in the Signatif standard, and it does not grant rights in the
+          names or marks of CalConnect, of Signatif, or of any implementation
+          or scheme named here.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="expanded text-2xl font-semibold tracking-tight text-ink">The standard and its source</h2>
+        <p class="leading-relaxed text-ink-2">
+          Signatif is specified in the <a href="https://github.com/CalConnect/cc-signatif" class="text-azure-700 transition-colors hover:text-ink">CalConnect/cc-signatif</a> repository, which holds the document sources, the requirements and conformance classes in structured form, and the published rendering. That work is distributed under the terms stated in that repository, and those terms — not this page — govern its use. This website describes the standard; it does not license it, relicense it, or speak for it.
+        </p>
+        <p class="leading-relaxed text-ink-2">
+          Where a page here and the standard appear to differ, the standard
+          governs. These pages are an introduction and a map, written to be
+          read alongside the document, not a substitute for it.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="expanded text-2xl font-semibold tracking-tight text-ink">No warranty</h2>
+        <p class="leading-relaxed text-ink-2">
+          This website is provided as information, in the state it is in. To
+          the extent permitted by applicable law, it is offered without
+          warranty of any kind — no warranty that it is accurate, complete,
+          current, fit for a particular purpose, or free of errors, and no
+          warranty that the site will remain available or unchanged. Nothing
+          here is legal, regulatory or conformance advice, and nothing here
+          creates a relationship between you and CalConnect beyond the
+          licence above.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="expanded text-2xl font-semibold tracking-tight text-ink">Conformance claims and listings</h2>
+        <p class="leading-relaxed text-ink-2">
+          The standard defines requirements and conformance classes, not
+          products. Where this site names an implementation, it is reporting a
+          claim made by that implementation's own published material: listing
+          is informational, and does not imply endorsement, certification or
+          preference. Whether an implementation conforms is a question
+          answered by tests and by the scheme that relies on them — not by
+          this website. Verifying a claim remains the reader's and the
+          scheme's responsibility.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="expanded text-2xl font-semibold tracking-tight text-ink">Links to other sites</h2>
+        <p class="leading-relaxed text-ink-2">
+          The site links to CalConnect, to repositories on GitHub, and to
+          implementation websites. Those destinations are outside this site:
+          their content and their terms are their own, and a link is not a
+          recommendation of everything you find there.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="expanded text-2xl font-semibold tracking-tight text-ink">Contact</h2>
+        <ul class="space-y-3 text-sm text-ink-2">
+          <li><a href="https://www.calconnect.org/" class="font-medium text-azure-700 transition-colors hover:text-ink">CalConnect</a> — the consortium that develops Signatif.</li>
+          <li><a href="https://github.com/CalConnect/cc-signatif/issues" class="font-medium text-azure-700 transition-colors hover:text-ink">The standard's issue tracker</a> — for questions and corrections about the standard.</li>
+          <li><a href="https://github.com/signatif/signatif.github.io/issues" class="font-medium text-azure-700 transition-colors hover:text-ink">This website's issue tracker</a> — for corrections to the site, including this page.</li>
+        </ul>
+        <p class="text-sm leading-relaxed text-ink-3">
+          Last updated: 26 December 2026.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -6,8 +6,10 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description: string;
+  /** Open Graph object type; articles pass "article". */
+  type?: 'website' | 'article';
 }
-const { title, description } = Astro.props;
+const { title, description, type = 'website' } = Astro.props;
 const is404 = Astro.url.pathname.includes('404');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const origin = Astro.site!.href.replace(/\/$/, '');
@@ -19,22 +21,48 @@ const ogImage = is404 || !route ? `${origin}/og.png` : `${origin}/og/${route}.pn
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#f6f8fa" />
+    <meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f151b" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // Resolve the colour theme before first paint: a stored choice wins,
+      // otherwise follow the operating system. The header toggle writes the
+      // same key, and that key is the only thing this site stores.
+      (function () {
+        var root = document.documentElement;
+        var theme;
+        try {
+          theme = localStorage.getItem('signatif-theme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        root.dataset.theme = theme;
+        var metas = document.querySelectorAll('meta[name="theme-color"]');
+        for (var i = 0; i < metas.length; i++) {
+          metas[i].setAttribute('content', theme === 'dark' ? '#0f151b' : '#f6f8fa');
+          metas[i].removeAttribute('media');
+        }
+      })();
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     {is404 ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Signatif news" href="/news/rss.xml" />
     <meta property="og:site_name" content="Signatif" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <link rel="alternate" href={canonical} hreflang="en" />
+    {/* the 404 document has no canonical URL of its own */}
+    {!is404 && <link rel="alternate" href={canonical} hreflang="en" />}
+
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:image" content={ogImage} />
     <script
@@ -49,11 +77,12 @@ const ogImage = is404 || !route ? `${origin}/og.png` : `${origin}/og/${route}.pn
         publisher: { '@type': 'Organization', name: 'CalConnect', url: 'https://www.calconnect.org/' },
       })}
     />
+    <slot name="head" />
   </head>
   <body class="bg-paper font-sans text-ink antialiased">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-on-fill"
     >
       Skip to content
     </a>

@@ -89,8 +89,11 @@ for (const route of [...routes, ...standalone]) {
       const [path, hash] = href.split('#');
       const target = path.endsWith('/') ? path : `${path}/`;
       const file = join(dist, target, 'index.html');
-      if (!existsSync(file)) fail(`dead link ${route} → ${href}`);
-      else if (hash) {
+      // linked non-page files (the feeds) resolve by their own path, not
+      // through a directory index
+      const asset = join(dist, path);
+      if (!existsSync(file) && !existsSync(asset)) fail(`dead link ${route} → ${href}`);
+      else if (hash && existsSync(file)) {
         const targetIds = await idsFor(target);
         if (!targetIds.has(hash)) fail(`broken anchor ${route} → ${href}`);
       }

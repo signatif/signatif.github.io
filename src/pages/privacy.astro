@@ -1,0 +1,114 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<Layout
+  title="Privacy — Signatif"
+  description="What this website does with your data: a static site hosted on GitHub Pages, self-hosted fonts, no analytics, no cookies, no third-party requests, and one colour-theme preference kept in your own browser."
+>
+  <PageHeader
+    eyebrow="Privacy"
+    title="What this site stores, and what it does not"
+    lede="Signatif is a static website. It sets no cookies, runs no analytics, and makes no third-party requests. The one thing it keeps is a colour-theme preference, stored in your own browser and never sent to anyone."
+  />
+
+  <section class="mx-auto max-w-6xl px-6 py-14">
+    <div class="max-w-3xl space-y-12">
+      <div class="space-y-5 leading-relaxed text-ink-2">
+        <p>
+          This is the project website for Signatif, a standard developed in
+          CalConnect, The Calendaring and Scheduling Consortium. This page
+          describes what the site does with data as built today: a set of
+          static pages and one bundled script. There are no accounts, no
+          forms, no newsletters, no comment facilities and no personal
+          profiles, so there is no personal data for the site to collect.
+        </p>
+        <!-- inline elements stay on one line: Astro drops whitespace at a line break -->
+        <p>It is written to be checkable. The site's source is public at <a href="https://github.com/signatif/signatif.github.io" class="text-azure-700 transition-colors hover:text-ink">github.com/signatif/signatif.github.io</a>, and every statement below can be verified against it.</p>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="expanded text-2xl font-semibold tracking-tight text-ink">Hosting and server logs</h2>
+        <p class="leading-relaxed text-ink-2">
+          The site is served from GitHub Pages by GitHub, Inc. Like any web
+          server, GitHub receives the HTTP request your browser makes for each
+          page and asset — including your IP address, the path requested, your
+          user agent, and the time of the request — and may keep server logs
+          under its own policies. The site itself has no other server and no
+          logging of its own.
+        </p>
+        <p class="leading-relaxed text-ink-2">GitHub's handling of that data is described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" class="text-azure-700 transition-colors hover:text-ink">GitHub General Privacy Statement</a>.</p>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="expanded text-2xl font-semibold tracking-tight text-ink">Fonts</h2>
+        <p class="leading-relaxed text-ink-2">
+          All three typefaces — Archivo, Spline Sans Mono and Jost — are
+          self-hosted: the font files are served from this site's own domain
+          and are bundled into the build from the <span class="font-mono text-sm text-azure-700">@fontsource</span> packages. No request is made to Google Fonts or any other font service.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="expanded text-2xl font-semibold tracking-tight text-ink">The colour-theme preference</h2>
+        <p class="leading-relaxed text-ink-2">
+          The site has a light theme and a dark theme. When you use the
+          toggle in the header, your choice is saved in your browser's <span class="font-mono text-sm text-azure-700">localStorage</span> under the key <span class="font-mono text-sm text-azure-700">signatif-theme</span>, with the value <span class="font-mono text-sm text-azure-700">light</span> or <span class="font-mono text-sm text-azure-700">dark</span>. That is the only thing the site stores.
+        </p>
+        <ul class="space-y-2.5 text-sm leading-relaxed text-ink-2">
+          <li class="flex gap-3"><span class="mt-2 size-1 shrink-0 rounded-full bg-azure-600"></span>It is kept in your browser, on your device, and is never sent to the site or to anyone else.</li>
+          <li class="flex gap-3"><span class="mt-2 size-1 shrink-0 rounded-full bg-azure-600"></span>It is not a cookie and is not used to identify you; it only decides which palette the page draws with.</li>
+          <li class="flex gap-3"><span class="mt-2 size-1 shrink-0 rounded-full bg-azure-600"></span>If you never touch the toggle, nothing is stored; the page follows your operating system's light or dark setting.</li>
+          <li class="flex gap-3"><span class="mt-2 size-1 shrink-0 rounded-full bg-azure-600"></span>Clearing your browser's site data removes it.</li>
+        </ul>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="expanded text-2xl font-semibold tracking-tight text-ink">Cookies, analytics and third parties</h2>
+        <p class="leading-relaxed text-ink-2">
+          The site sets no cookies. It runs no analytics, no advertising and
+          no tracking of any kind, and it embeds no third-party content —
+          no videos, maps, widgets or comment systems. Every page loads only
+          its own stylesheet, its own script bundle and its own font files
+          from this domain.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="expanded text-2xl font-semibold tracking-tight text-ink">The verifier demonstration</h2>
+        <p class="leading-relaxed text-ink-2">
+          The verification demonstration on the home page and the
+          Verification page is a small browser-side model of the Signatif
+          pipeline. It runs entirely in your browser: the checkboxes and
+          policy selectors you change are never submitted anywhere, are not
+          stored, and leave nothing behind when you close the page.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="expanded text-2xl font-semibold tracking-tight text-ink">Following links off this site</h2>
+        <p class="leading-relaxed text-ink-2">
+          The site links to other places — CalConnect, the Signatif standard
+          repository on GitHub, implementation websites. Those destinations
+          have their own privacy notices, and following a link is your
+          choice; this page describes only what happens on <span class="font-mono text-sm text-azure-700">www.signatif.org</span>.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="expanded text-2xl font-semibold tracking-tight text-ink">Contact</h2>
+        <ul class="space-y-3 text-sm text-ink-2">
+          <li><a href="https://www.calconnect.org/" class="font-medium text-azure-700 transition-colors hover:text-ink">CalConnect</a> — the consortium that develops Signatif.</li>
+          <li><a href="https://github.com/CalConnect/cc-signatif/issues" class="font-medium text-azure-700 transition-colors hover:text-ink">The standard's issue tracker</a> — for questions and corrections about the standard.</li>
+          <li><a href="https://github.com/signatif/signatif.github.io/issues" class="font-medium text-azure-700 transition-colors hover:text-ink">This website's issue tracker</a> — for corrections to the site itself.</li>
+        </ul>
+        <p class="text-sm leading-relaxed text-ink-3">
+          Last updated: 26 December 2026. If the site's behaviour changes,
+          this page is updated with it — the page is part of the site's
+          public source.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
