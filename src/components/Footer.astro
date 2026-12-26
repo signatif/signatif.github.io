@@ -1,12 +1,14 @@
 ---
 import SealMark from './SealMark.astro';
+
+const year = new Date().getFullYear();
 ---
 <footer class="border-t border-rule-faint bg-paper">
   <div class="mx-auto max-w-6xl px-6 py-14">
     <div class="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
       <div>
         <a href="https://www.calconnect.org/" class="group inline-block">
-          <span class="expanded-wide font-futura text-[26px] font-medium leading-none tracking-[0.02em] text-[#485094] transition-opacity group-hover:opacity-80">
+          <span class="expanded-wide font-futura text-[26px] font-medium leading-none tracking-[0.02em] text-calconnect transition-opacity group-hover:opacity-80">
             CALCONNECT
           </span>
           <span class="mt-1.5 block text-xs text-ink-3">The Calendaring and Scheduling Consortium</span>
@@ -29,6 +31,9 @@ import SealMark from './SealMark.astro';
           <li><a href="/domains/" class="transition-colors hover:text-ink">Domains</a></li>
           <li><a href="/implementations/" class="transition-colors hover:text-ink">Implementations</a></li>
           <li><a href="/about/" class="transition-colors hover:text-ink">About</a></li>
+          <li><a href="/news/" class="transition-colors hover:text-ink">News</a></li>
+          <li><a href="/privacy/" class="transition-colors hover:text-ink">Privacy</a></li>
+          <li><a href="/terms/" class="transition-colors hover:text-ink">Terms</a></li>
         </ul>
       </nav>
       <nav aria-label="Source">
@@ -47,6 +52,14 @@ import SealMark from './SealMark.astro';
         Sealed · Interoperable · Graduated · Non-repudiable · Anchored
       </p>
       <p class="font-mono text-[11px] text-ink-3">A CalConnect standard</p>
+    </div>
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-rule-faint pt-4 text-xs text-ink-3">
+      <p>&#169;&#32;{year}&#32;<a href="https://www.calconnect.org/" class="transition-colors hover:text-ink">CalConnect</a></p>
+      <p>
+        <a href="https://creativecommons.org/licenses/by/4.0/" class="transition-colors hover:text-ink">
+          Site content: CC BY 4.0
+        </a>
+      </p>
     </div>
   </div>
 </footer>

@@ -98,6 +98,24 @@ const PAGES = [
     title: 'From Latin signare — to mark with a seal',
     subtitle: 'The name states the premise: trustworthiness is established by what is verifiably signed.',
   },
+  {
+    file: 'og/news.png',
+    eyebrow: 'NEWS',
+    title: 'News from the framework',
+    subtitle: 'Announcements and notes from the Signatif standard, developed in CalConnect.',
+  },
+  {
+    file: 'og/privacy.png',
+    eyebrow: 'PRIVACY',
+    title: 'What this site stores, and what it does not',
+    subtitle: 'A static site on GitHub Pages: self-hosted fonts, no analytics, no cookies, one theme preference.',
+  },
+  {
+    file: 'og/terms.png',
+    eyebrow: 'TERMS',
+    title: 'What you may do with this site, and what it promises',
+    subtitle: 'Site prose under CC BY 4.0; the standard under the terms stated in its own repository.',
+  },
 ];
 
 const titleSize = (t) => (t.length <= 26 ? 64 : t.length <= 44 ? 54 : 46);

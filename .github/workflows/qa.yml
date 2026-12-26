@@ -21,6 +21,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Site conformance check
+        run: npm run check:conformance
       - run: npx playwright install chromium --with-deps
       - run: node scripts/qa.mjs
         env:

@@ -133,7 +133,7 @@ const report = computed(() => [
               :aria-pressed="soft.timeAnchor === t"
               class="px-3.5 py-1.5 font-mono text-xs transition-colors"
               :class="soft.timeAnchor === t
-                ? 'bg-azure-700 text-white'
+                ? 'bg-azure-700 text-on-fill'
                 : 'text-ink-3 hover:text-ink'"
               @click="soft.timeAnchor = t"
             >
@@ -155,7 +155,7 @@ const report = computed(() => [
               :aria-pressed="soft.roots === r"
               class="px-4 py-1.5 font-mono text-xs transition-colors"
               :class="soft.roots === r
-                ? 'bg-azure-700 text-white'
+                ? 'bg-azure-700 text-on-fill'
                 : 'text-ink-3 hover:text-ink'"
               @click="soft.roots = r"
             >
@@ -178,7 +178,7 @@ const report = computed(() => [
           :aria-pressed="policy === p"
           class="px-3.5 py-1.5 font-mono text-xs transition-colors"
           :class="policy === p
-            ? 'bg-ink text-white'
+            ? 'bg-ink text-on-fill'
             : 'text-ink-3 hover:text-ink'"
           @click="policy = p"
         >

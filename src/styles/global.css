@@ -5,38 +5,126 @@
 @import "@fontsource/spline-sans-mono/600.css";
 @import "@fontsource/jost/500.css";
 
+/* ---------------------------------------------------------------------------
+   Palette. Declared once here and referenced by the @theme tokens below, so
+   every utility (bg-paper, text-ink-2, border-rule, …) follows the theme.
+   The dark sheet is composed, not inverted: a blue-black instrument paper
+   with a raised panel, cool rules, pale ink, and the engraving hues lifted
+   until they read against the dark ground. Both sheets keep body text above
+   4.5:1 and interactive accents above 3:1 against paper and panel.
+   Dark values live inside @media screen so printing always uses the light
+   sheet (the print block below also forces a white page).
+--------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* instrument paper */
+  --paper: #f6f8fa;
+  --panel: #ffffff;
+  --rule: #c7d3dd;
+  --rule-faint: #e7edf2;
+
+  /* engraved ink */
+  --ink: #17222e;
+  --ink-2: #4e5d6d;
+  --ink-3: #626d79;
+
+  /* engraving blue — structure */
+  --azure-50: #eef4f9;
+  --azure-100: #dce9f2;
+  --azure-600: #25618c;
+  --azure-700: #1d4c6f;
+
+  /* seal vermilion — stamps and critical states only */
+  --seal-100: #f7e0d9;
+  --seal-500: #c74a35;
+  --seal-600: #a93a28;
+
+  /* calibration green — verified states */
+  --verify-100: #dcf0e7;
+  --verify-700: #17604a;
+
+  /* the CalConnect wordmark violet */
+  --calconnect: #485094;
+
+  /* text on a solid ink or azure fill (the inverse of the sheet) */
+  --on-fill: #ffffff;
+
+  --panel-shadow: 0 1px 2px rgb(23 34 46 / 0.05), 0 10px 32px rgb(23 34 46 / 0.07);
+}
+
+@media screen {
+  html[data-theme='dark'] {
+    color-scheme: dark;
+
+    /* instrument paper at night */
+    --paper: #0f151b;
+    --panel: #161d25;
+    --rule: #33424e;
+    --rule-faint: #1f2a33;
+
+    /* pale ink on the dark sheet */
+    --ink: #e8eef4;
+    --ink-2: #b3c1cc;
+    --ink-3: #8f9eab;
+
+    /* engraving blue lifted to read on the dark ground */
+    --azure-50: #14212b;
+    --azure-100: #1b2f3e;
+    --azure-600: #7fb0d4;
+    --azure-700: #a6cbe6;
+
+    /* seal vermilion lifted, still the stamp colour */
+    --seal-100: #3a211c;
+    --seal-500: #d4644c;
+    --seal-600: #e2836f;
+
+    /* calibration green lifted */
+    --verify-100: #143026;
+    --verify-700: #63c3a0;
+
+    /* the CalConnect wordmark violet, lifted */
+    --calconnect: #9aa3e0;
+
+    /* text sitting on a solid ink or azure-700 fill */
+    --on-fill: #0b1116;
+
+    --panel-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 32px rgb(0 0 0 / 0.45);
+  }
+}
+
 @theme {
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Spline Sans Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --font-futura: "Jost", "Futura", ui-sans-serif, sans-serif;
 
-  /* instrument paper */
-  --color-paper: #f6f8fa;
-  --color-panel: #ffffff;
-  --color-rule: #c7d3dd;
-  --color-rule-faint: #e7edf2;
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-rule: var(--rule);
+  --color-rule-faint: var(--rule-faint);
 
-  /* engraved ink */
-  --color-ink: #17222e;
-  --color-ink-2: #4e5d6d;
-  --color-ink-3: #626d79;
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
 
-  /* engraving blue — structure */
-  --color-azure-50: #eef4f9;
-  --color-azure-100: #dce9f2;
-  --color-azure-600: #25618c;
-  --color-azure-700: #1d4c6f;
+  --color-azure-50: var(--azure-50);
+  --color-azure-100: var(--azure-100);
+  --color-azure-600: var(--azure-600);
+  --color-azure-700: var(--azure-700);
 
-  /* seal vermilion — stamps and critical states only */
-  --color-seal-100: #f7e0d9;
-  --color-seal-500: #c74a35;
-  --color-seal-600: #a93a28;
+  --color-seal-100: var(--seal-100);
+  --color-seal-500: var(--seal-500);
+  --color-seal-600: var(--seal-600);
 
-  /* calibration green — verified states */
-  --color-verify-100: #dcf0e7;
-  --color-verify-700: #17604a;
+  --color-verify-100: var(--verify-100);
+  --color-verify-700: var(--verify-700);
 
-  --shadow-panel: 0 1px 2px rgb(23 34 46 / 0.05), 0 10px 32px rgb(23 34 46 / 0.07);
+  --color-calconnect: var(--calconnect);
+
+  /* the colour that reads on top of a solid ink or azure fill */
+  --color-on-fill: var(--on-fill);
+
+  --shadow-panel: var(--panel-shadow);
 }
 
 @layer base {
@@ -58,6 +146,17 @@
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
+  }
+
+  /* theme toggle: the button shows the theme it would switch to */
+  [data-theme-icon='sun'] {
+    display: none;
+  }
+  html[data-theme='dark'] [data-theme-icon='sun'] {
+    display: block;
+  }
+  html[data-theme='dark'] [data-theme-icon='moon'] {
+    display: none;
   }
 }
 
@@ -137,6 +236,107 @@
   padding-bottom: 4px;
 }
 
+/* ---- long-form prose: news posts (rendered Markdown) ---- */
+@layer components {
+  .prose-signatif {
+    max-width: 44rem;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--color-ink-2);
+  }
+  .prose-signatif > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-signatif h2 {
+    margin-top: 2.2em;
+    padding-top: 1.1em;
+    border-top: 1px solid var(--color-rule-faint);
+    font-stretch: 118%;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    color: var(--color-ink);
+  }
+  .prose-signatif > h2:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .prose-signatif h3 {
+    margin-top: 1.8em;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .prose-signatif strong {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .prose-signatif ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .prose-signatif ul > li {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+  .prose-signatif ul > li + li {
+    margin-top: 0.45em;
+  }
+  .prose-signatif ul > li::before {
+    content: '';
+    position: absolute;
+    left: 0.25rem;
+    top: 0.7em;
+    width: 4px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--color-azure-600);
+  }
+  .prose-signatif ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+  }
+  .prose-signatif ol > li + li {
+    margin-top: 0.45em;
+  }
+  .prose-signatif ol > li::marker {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: var(--color-azure-700);
+  }
+  .prose-signatif blockquote {
+    border-left: 2px solid var(--color-seal-600);
+    padding-left: 1.25rem;
+    color: var(--color-ink);
+  }
+  .prose-signatif code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+  .prose-signatif :not(pre) > code {
+    background: var(--color-azure-50);
+    color: var(--color-ink);
+    padding: 0.1em 0.35em;
+    border-radius: 0.25rem;
+  }
+  .prose-signatif pre {
+    background: var(--color-azure-50);
+    border: 1px solid var(--color-rule-faint);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    overflow-x: auto;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+  .prose-signatif hr {
+    border: 0;
+    border-top: 1px solid var(--color-rule-faint);
+    margin: 2.4em 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-rise,
   .animate-thump,
@@ -153,6 +353,7 @@
   html {
     overflow-x: visible;
     background: white;
+    color-scheme: light;
   }
   body {
     background: white;
